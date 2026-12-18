@@ -1,0 +1,75 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "src/resource.h"
+
+IDI_APP        ICON "assets/app.ico"
+IDI_APP_PAUSED ICON "assets/app_paused.ico"
+
+1 24 "app.manifest"
+
+1 VERSIONINFO
+ FILEVERSION 0,3,0,0
+ PRODUCTVERSION 0,3,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", "ClipDock"
+            VALUE "FileDescription", "ClipDock 剪贴坞 - 本地剪贴板历史（内部测试版）"
+            VALUE "FileVersion", "0.3.0.0"
+            VALUE "InternalName", "ClipDock"
+            VALUE "OriginalFilename", "ClipDock.exe"
+            VALUE "ProductName", "ClipDock"
+            VALUE "ProductVersion", "0.3.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END
+
+IDD_SETTINGS DIALOGEX 0, 0, 250, 252
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "ClipDock 设置"
+FONT 9, "Microsoft YaHei UI"
+BEGIN
+    DEFPUSHBUTTON   "保存", IDOK, 136, 228, 46, 16
+    PUSHBUTTON      "取消", IDCANCEL, 196, 228, 46, 16
+
+    LTEXT           "单张图片上限（MiB，16-512）：", IDC_G_L1, 14, 34, 138, 10
+    EDITTEXT        IDC_SET_IMAGEMB, 158, 31, 44, 14, ES_NUMBER
+    LTEXT           "呼出快捷键（如 ctrl+shift+v）：", IDC_G_L2, 14, 54, 138, 10
+    EDITTEXT        IDC_SET_HOTKEY, 158, 51, 66, 14
+    AUTOCHECKBOX    "启动时自动开始记录", IDC_SET_RECSTART, 14, 76, 150, 10
+    AUTOCHECKBOX    "减少气泡提示", IDC_SET_QUIET, 14, 92, 150, 10
+    AUTOCHECKBOX    "用后收起（复用后自动关闭窗口）", IDC_SET_AUTOHIDE, 14, 108, 190, 10
+    AUTOCHECKBOX    "开机自动启动（登录 Windows 后运行）", IDC_SET_AUTORUN, 14, 130, 200, 10
+    LTEXT           "常用控制（记录 / 置顶 / 用后收起）在面板上", IDC_G_L3, 14, 154, 210, 10
+
+    AUTOCHECKBOX    "退出后保留历史（存到本机硬盘）", IDC_SET_PERSIST, 14, 34, 170, 10
+    PUSHBUTTON      "删除已保存的历史…", IDC_SET_WIPE, 150, 50, 84, 14
+    LTEXT           "保留条数（10-10000）：", IDC_H_L1, 22, 54, 90, 10
+    EDITTEXT        IDC_SET_MAXENT, 114, 51, 34, 14, ES_NUMBER
+    AUTOCHECKBOX    "不限条数", IDC_SET_UNLIMITED, 22, 70, 70, 10
+    LTEXT           "存放位置（留空为默认）：", IDC_H_L2, 14, 92, 120, 10
+    EDITTEXT        IDC_SET_HISTDIR, 14, 105, 174, 14
+    PUSHBUTTON      "浏览…", IDC_SET_HDIRBROWSE, 194, 105, 36, 14
+    LTEXT           "不限条数时磁盘满将暂停保存并提示；", IDC_H_L3, 14, 132, 210, 10
+    LTEXT           "关闭只停止写入，不删除已保存的记录；", IDC_H_L4, 14, 146, 210, 10
+    LTEXT           "更换位置不搬动旧数据，旧目录的记录保留。", IDC_H_L5, 14, 160, 220, 10
+
+    GROUPBOX        "文件类型（复制时记为文件条目）", IDC_F_G1, 14, 30, 218, 80
+    AUTOCHECKBOX    "文档（txt / pdf / office 等）", IDC_SET_CAT_DOC, 24, 45, 150, 10
+    AUTOCHECKBOX    "压缩包（zip / 7z / rar 等）", IDC_SET_CAT_ZIP, 24, 60, 150, 10
+    AUTOCHECKBOX    "音视频（mp3 / mp4 / mkv 等）", IDC_SET_CAT_AV, 24, 75, 150, 10
+    LTEXT           "图片始终按像素收录，无需在此勾选", IDC_F_L1, 24, 93, 190, 10
+    LTEXT           "自定义扩展名（逗号分隔，如 dwg, psd）：", IDC_F_L2, 14, 120, 210, 10
+    EDITTEXT        IDC_SET_CUSTOM, 14, 133, 218, 14
+    LTEXT           "文件条目不复制内容，只记位置；原文件删除后不可用。", IDC_F_L3, 14, 160, 220, 10
+END

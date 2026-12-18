@@ -1,0 +1,6 @@
+/.toolchain/
+/out/
+/dist/
+/clipdock.ini
+*.exe
+*.zip

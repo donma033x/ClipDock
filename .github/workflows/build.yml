@@ -1,0 +1,36 @@
+name: Build ClipDock (Win7 x64)
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  win7-x64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Fetch the pinned MSVCRT compiler
+        run: scripts/fetch-toolchain.sh
+      - name: Cross-compile and check PE imports
+        run: |
+          make -j2
+          scripts/check-pe.sh out/ClipDock.exe
+      - name: Package the portable app and checksums
+        run: scripts/package.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ClipDock-win7-x64
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            dist/ClipDock.exe
+            dist/ClipDock-*-win7-x64.zip
+            dist/SHA256SUMS.txt

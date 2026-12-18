@@ -1,0 +1,24 @@
+; Optional example. Copy as clipdock.ini next to ClipDock.exe, or set these in the UI.
+[hotkey]
+combo=Ctrl+Shift+V
+
+[capture]
+record=1
+
+[ui]
+quiet=0
+autohide=0
+
+[limits]
+imagemb=128
+
+[history]
+persist=0
+unlimited=0
+maxentries=200
+; Leave empty for %LOCALAPPDATA%\ClipDock\history.
+dir=
+
+; [files]
+; Specify types to replace the built-in list, or addtypes to add extensions.
+; addtypes=dwg
